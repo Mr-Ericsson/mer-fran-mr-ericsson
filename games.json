@@ -65,25 +65,33 @@
       "title": "Block Burst",
       "packageName": "com.lexiegames.blockburst",
       "iconUrl": "icons/blockburst.png"
-    }
-  ],
-  "testing": [
+    },
     {
       "id": "korsmord",
       "title": "Korsmord",
       "packageName": "com.mrericsson.korsmord",
-      "iconUrl": "icons/korsmord.png",
-      "teaser": "Under testning",
-      "websiteUrl": "https://sites.google.com/view/mrericssondev/startsida/korsmord"
+      "iconUrl": "icons/korsmord.png"
     },
     {
       "id": "sverigesdummaste",
       "title": "Sveriges Dummaste",
       "packageName": "com.mrericsson.sverigesdummaste",
-      "iconUrl": "icons/sverigesdummaste.png",
-      "teaser": "Under testning",
-      "websiteUrl": "https://sites.google.com/view/mrericssondev/startsida/sveriges-dummaste"
+      "iconUrl": "icons/sverigesdummaste.png"
     },
+    {
+      "id": "shikaku",
+      "title": "Shikaku",
+      "packageName": "com.mrericsson.shikaku",
+      "iconUrl": "icons/shikaku.png"
+    },
+    {
+      "id": "idledriver",
+      "title": "Idle Driver",
+      "packageName": "com.mrericsson.idledriver",
+      "iconUrl": "icons/idledriver.png"
+    }
+  ],
+  "testing": [
     {
       "id": "numbermerge",
       "title": "Number Merge",
@@ -91,22 +99,6 @@
       "iconUrl": "icons/numbermerge.png",
       "teaser": "Under testning",
       "websiteUrl": "https://sites.google.com/view/mrericssondev/startsida/number-merge"
-    },
-    {
-      "id": "shikaku",
-      "title": "Shikaku",
-      "packageName": "com.mrericsson.shikaku",
-      "iconUrl": "icons/shikaku.png",
-      "teaser": "Under testning",
-      "websiteUrl": "https://sites.google.com/view/mrericssondev/startsida/shikaku"
-    },
-    {
-      "id": "idledriver",
-      "title": "Idle Driver",
-      "packageName": "com.mrericsson.idledriver",
-      "iconUrl": "icons/idledriver.png",
-      "teaser": "Under testning",
-      "websiteUrl": "https://sites.google.com/view/mrericssondev/startsida/idle-driver"
     },
     {
       "id": "mrfitness",
@@ -123,6 +115,13 @@
       "iconUrl": "icons/narmastvinner.png",
       "teaser": "Under testning",
       "websiteUrl": "https://sites.google.com/view/mrericssondev/startsida/närmast-vinner"
+    },
+    {
+      "id": "towerdefence",
+      "title": "Mr Ericsson Tower Defence",
+      "packageName": "com.mrericsson.towerdefence",
+      "iconUrl": "icons/towerdefence.png",
+      "teaser": "Under testning"
     }
   ],
   "upcoming": [
@@ -153,12 +152,8 @@
         "testerUrl": "https://play.google.com/apps/testing/com.mrericsson.numbermerge"
       },
       {
-        "id": "sverigesdummaste",
-        "testerUrl": "https://play.google.com/apps/testing/com.mrericsson.sverigesdummaste"
-      },
-      {
-        "id": "idledriver",
-        "testerUrl": "https://play.google.com/apps/testing/com.mrericsson.idledriver"
+        "id": "towerdefence",
+        "testerUrl": "https://play.google.com/apps/testing/com.mrericsson.towerdefence"
       }
     ]
   }

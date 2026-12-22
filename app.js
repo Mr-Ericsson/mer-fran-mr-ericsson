@@ -254,7 +254,10 @@
   }
 
   function goBack() {
-    // Host app WebView can expose this later (PC-CATALOG-01)
+    // REQUIRED in-app (PC-CATALOG-01): host WebView must expose
+    // addJavascriptInterface(..., "AndroidCatalog") with goBack().
+    // Without it the header back button does nothing on first page
+    // (history.length is usually 1) — Block Burst / Familjespelen lesson.
     if (typeof window.AndroidCatalog?.goBack === "function") {
       window.AndroidCatalog.goBack();
       return;
@@ -263,7 +266,7 @@
       history.back();
       return;
     }
-    // Opened as first page — nothing to pop; stay put
+    // Browser tab / missing bridge — nothing to pop; stay put
   }
 
   document.getElementById("back-btn")?.addEventListener("click", goBack);

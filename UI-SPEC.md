@@ -82,7 +82,7 @@ Sidmarginal: **20**. Radhöjd spelrad: ikon **56** + vertikal padding **12**. Se
 | Komponent | Variants / states |
 |-----------|-------------------|
 | `AppShell` | default |
-| `CatalogHeader` | med bakåt-chevron (visuell; system back i appen) |
+| `CatalogHeader` | bakåt-chevron → `window.AndroidCatalog.goBack()` (krav i app-WebView; system back räcker inte för knappen) |
 | `SectionLabel` | Play / Kommande |
 | `GameRow` | `live` (CTA Play) · `upcoming` (badge + teaser) |
 | `GameIcon` | image · fallback initialer |
@@ -103,6 +103,17 @@ Sidmarginal: **20**. Radhöjd spelrad: ikon **56** + vertikal padding **12**. Se
 - Ikon: `icons/<id>.png`; saknas → färgad fallback
 
 ---
+
+## In-app menyentré (per spelapp — inte denna remote-sida)
+
+När loggan visas i en app-home/meny (Compose):
+
+- **Trimma** transparent/vit padding i PNG innan `drawable-nodpi`
+- Höjd **~70–80 dp**, bredd ~85–90 % av raden — loggan ska vara det visuella ankaret
+- **Inte** ~48–56 dp (för litet; har misslyckats i de flesta appar)
+- Radbakgrund = appens övriga kortfärg, inte blaffig egen CTA-ruta
+
+Se [`README.md`](README.md) + ALL GAMES `pc-catalog-01-more-from-developer.md`.
 
 ## DoD (UI)
 

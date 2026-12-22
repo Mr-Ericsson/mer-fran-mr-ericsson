@@ -61,7 +61,8 @@ body::before {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding-bottom: 8px;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
 }
 
 .header {

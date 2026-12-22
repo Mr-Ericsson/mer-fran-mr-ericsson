@@ -49,7 +49,15 @@ SOURCES: dict[str, Path] = {
     "mrfitness": Path(
         r"C:\dev\Training\fitness-app\android\app\src\main\res\mipmap-xxxhdpi\ic_launcher.png"
     ),
+    "narmastvinner": Path(r"C:\dev\Frågespelet\art\play_store_512x512.png"),
+    "towerdefence": Path(
+        r"C:\dev\Tower defence\assets\play_store\upload\01_app_icon_512x512.png"
+    ),
+    "empire": Path(r"C:\dev\Empire\appikon.png"),
 }
+
+# Already a full-bleed store icon. The shared trim/zoom would eat the field.
+COPY_AS_IS = {"narmastvinner", "towerdefence", "empire"}
 
 
 def near(c: tuple[int, int, int, int], target: tuple[int, int, int], tol: int) -> bool:
@@ -181,6 +189,21 @@ def process_one(key: str, src: Path) -> None:
     dest = OUT / f"{key}.png"
     if not src.exists():
         print(f"MISSING source {key}: {src}")
+        return
+    if key in COPY_AS_IS:
+        with Image.open(src) as raw:
+            flat = raw.convert("RGBA")
+            if flat.size != (512, 512):
+                flat = flat.resize((512, 512), Image.Resampling.LANCZOS)
+            # Keep the icon's own edge color. convert("RGB") would composite onto black.
+            px = flat.load()
+            for y in range(flat.height):
+                for x in range(flat.width):
+                    r, g, b, a = px[x, y]
+                    if a != 255:
+                        px[x, y] = (r, g, b, 255)
+            flat.convert("RGB").save(dest, "PNG", optimize=True)
+        print(f"OK {key} (as-is) <- {src.name} -> {dest.name} ({dest.stat().st_size})")
         return
     with Image.open(src) as raw:
         out = normalize(raw)
